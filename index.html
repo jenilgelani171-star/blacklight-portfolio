@@ -21,11 +21,19 @@
 <script>
 // Upload media to the repository, then add entries here using relative paths.
 const items = [
-  // { title: 'Portrait session', type: 'photo', category: 'portraits', cover: './media/portrait.jpg' },
+  // { title: 'Event photography', type: 'photo', category: 'events', cover: './media/event.jpg' },
   // { title: 'Wedding highlights', type: 'video', category: 'weddings', cover: './media/wedding.jpg', src: './media/wedding.mp4' },
-  // { title: 'Showreel', type: 'embed', category: 'films', cover: './media/showreel.jpg', src: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
+  // { title: 'Showreel', type: 'embed', category: 'commercial-branding', cover: './media/showreel.jpg', src: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
 ];
-const filters = { all: 'All Work', photography: 'Photography', films: 'Films', weddings: 'Weddings', portraits: 'Portraits' };
+const filters = {
+  all: 'All Work',
+  weddings: 'Wedding',
+  events: 'Event',
+  'real-estate': 'Real Estate',
+  'travel-lifestyle': 'Travel & Lifestyle',
+  'commercial-branding': 'Commercial Branding',
+  'drone-service': 'Drone Service',
+};
 const filterBar = document.querySelector('#filters');
 const gallery = document.querySelector('#gallery');
 const empty = document.querySelector('#empty');
@@ -44,8 +52,7 @@ function showMedia(item) {
 }
 function render(filter) {
   for (const button of filterBar.children) button.setAttribute('aria-pressed', button.dataset.filter === filter);
-  const matches = items.filter(item => filter === 'all' || item.category === filter ||
-    (filter === 'photography' && item.type === 'photo') || (filter === 'films' && item.type !== 'photo'));
+  const matches = items.filter(item => filter === 'all' || item.category === filter);
   gallery.replaceChildren();
   empty.hidden = matches.length > 0;
   empty.textContent = items.length ? 'No work in this category yet.' : 'Portfolio coming soon.';
