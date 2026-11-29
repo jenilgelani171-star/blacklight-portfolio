@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Black Light Production</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0f0e;color:#f2f0eb;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:32px 18px 44px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}button{font:inherit;color:inherit;cursor:pointer}.filter{background:none;border:1px solid transparent;padding:8px 12px;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}.filter:hover,.filter[aria-pressed=true]{border-color:#a8aaa5}.gallery{columns:3;column-gap:10px}.tile{display:block;position:relative;width:100%;padding:0;margin:0 0 10px;border:0;background:#1b201e;break-inside:avoid;text-align:left}.tile img{display:block;width:100%;height:auto}.tile span{position:absolute;bottom:8px;left:8px;padding:4px 8px;background:#101211e8}.empty{text-align:center;color:#bfc3be;padding:72px 12px}dialog{width:min(94vw,960px);max-height:92vh;background:#141715;color:inherit;border:1px solid #454b46;padding:12px}dialog::backdrop{background:#000d}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}dialog button{background:none;border:1px solid #747b75;padding:6px 12px}dialog img,dialog video{display:block;max-width:100%;max-height:74dvh;margin:auto}dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}@media(max-width:720px){.gallery{columns:2}}@media(max-width:360px){.gallery{columns:1}}
+</style>
+</head>
+<body>
+<main aria-label="Black Light Production portfolio">
+<nav aria-label="Filter portfolio" id="filters"></nav>
+<div class="gallery" id="gallery"></div>
+<p class="empty" id="empty" role="status"></p>
+</main>
+<dialog aria-labelledby="media-title">
+<header><strong id="media-title"></strong><form method="dialog"><button>Close</button></form></header>
+<div id="player"></div>
+</dialog>
+<script>
+// Upload media to the repository, then add entries here using relative paths.
+const items = [
+  // { title: 'Portrait session', type: 'photo', category: 'portraits', cover: './media/portrait.jpg' },
+  // { title: 'Wedding highlights', type: 'video', category: 'weddings', cover: './media/wedding.jpg', src: './media/wedding.mp4' },
+  // { title: 'Showreel', type: 'embed', category: 'films', cover: './media/showreel.jpg', src: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
+];
+const filters = { all: 'All Work', photography: 'Photography', films: 'Films', weddings: 'Weddings', portraits: 'Portraits' };
+const filterBar = document.querySelector('#filters');
+const gallery = document.querySelector('#gallery');
+const empty = document.querySelector('#empty');
+const dialog = document.querySelector('dialog');
+const player = document.querySelector('#player');
+function showMedia(item) {
+  document.querySelector('#media-title').textContent = item.title;
+  const tag = { photo: 'img', video: 'video', embed: 'iframe' }[item.type];
+  const media = document.createElement(tag);
+  media.src = item.type === 'photo' ? item.cover : item.src;
+  if (tag === 'img') media.alt = item.title;
+  if (tag === 'video') { media.controls = true; media.playsInline = true; }
+  if (tag === 'iframe') { media.title = item.title; media.allowFullscreen = true; }
+  player.replaceChildren(media);
+  dialog.showModal();
+}
+function render(filter) {
+  for (const button of filterBar.children) button.setAttribute('aria-pressed', button.dataset.filter === filter);
+  const matches = items.filter(item => filter === 'all' || item.category === filter ||
+    (filter === 'photography' && item.type === 'photo') || (filter === 'films' && item.type !== 'photo'));
+  gallery.replaceChildren();
+  empty.hidden = matches.length > 0;
+  empty.textContent = items.length ? 'No work in this category yet.' : 'Portfolio coming soon.';
+  for (const item of matches) {
+    const tile = document.createElement('button');
+    tile.className = 'tile';
+    tile.setAttribute('aria-label', (item.type === 'photo' ? 'View ' : 'Play ') + item.title);
+    const image = document.createElement('img');
+    image.src = item.cover;
+    image.alt = '';
+    image.loading = 'lazy';
+    const caption = document.createElement('span');
+    caption.textContent = (item.type === 'photo' ? '' : '▶ ') + item.title;
+    tile.append(image, caption);
+    tile.addEventListener('click', () => showMedia(item));
+    gallery.append(tile);
+  }
+}
+for (const [key, label] of Object.entries(filters)) {
+  const button = document.createElement('button');
+  button.className = 'filter';
+  button.dataset.filter = key;
+  button.textContent = label;
+  button.addEventListener('click', () => render(key));
+  filterBar.append(button);
+}
+dialog.addEventListener('close', () => player.replaceChildren());
+render('all');
+</script>
+</body>
+</html>
