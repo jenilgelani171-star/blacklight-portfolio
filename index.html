@@ -7,12 +7,14 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0f0e;color:#f2f0eb;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:32px 18px 44px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}button{font:inherit;color:inherit;cursor:pointer}.filter{background:none;border:1px solid transparent;padding:8px 12px;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}.filter:hover,.filter[aria-pressed=true]{border-color:#a8aaa5}.gallery{columns:3;column-gap:10px}.tile{display:block;position:relative;width:100%;padding:0;margin:0 0 10px;border:0;background:#1b201e;break-inside:avoid;text-align:left}.tile img{display:block;width:100%;height:auto}.tile span{position:absolute;bottom:8px;left:8px;padding:4px 8px;background:#101211e8}.empty{text-align:center;color:#bfc3be;padding:72px 12px}dialog{width:min(94vw,960px);max-height:92vh;background:#141715;color:inherit;border:1px solid #454b46;padding:12px}dialog::backdrop{background:#000d}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}dialog button{background:none;border:1px solid #747b75;padding:6px 12px}dialog img,dialog video{display:block;max-width:100%;max-height:74dvh;margin:auto}dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}@media(max-width:720px){.gallery{columns:2}}@media(max-width:360px){.gallery{columns:1}}
 .featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.featured:empty{display:none}.featured .tile{margin:0}.featured img{aspect-ratio:3/2;object-fit:cover}@media(max-width:720px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.featured{grid-template-columns:1fr}}
+.films:empty{display:none}.film-card{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:clamp(145px,23vw,235px);margin:0 0 10px;padding:20px;background:#171d1a;border:1px solid #414842;text-align:left}.film-card:hover,.film-card:focus-visible{background:#222a25;border-color:#9daba0}.film-play{display:grid;place-items:center;width:48px;height:48px;border:1px solid #b5c2b7;border-radius:50%;flex:none}.film-name{display:block;font-size:clamp(1.1rem,3vw,1.8rem)}.film-action{display:block;margin-top:5px;color:#c5cdc6;font-size:.85rem}#player a{display:inline-block;margin-top:10px;color:inherit}
 </style>
 </head>
 <body>
 <main aria-label="Black Light Production portfolio">
 <nav aria-label="Filter portfolio" id="filters"></nav>
 <div class="featured" id="featured"></div>
+<div class="films" id="films"></div>
 <div class="gallery" id="gallery"></div>
 <p class="empty" id="empty" role="status"></p>
 </main>
@@ -23,6 +25,7 @@
 <script>
 // Upload media to the repository, then add entries here using relative paths.
 const items = [
+  { title: 'Himalayan Mela', type: 'embed', category: 'events', placement: 'between-photos', src: 'https://drive.google.com/file/d/1tTDiEQZ3f-rJtWqsJbP6ZFKCBgcqYQC2/preview', externalUrl: 'https://drive.google.com/file/d/1tTDiEQZ3f-rJtWqsJbP6ZFKCBgcqYQC2/view' },
   { title: 'Astra Event photo 1', type: 'photo', category: 'events', cover: './DSC00185.jpg', featured: true },
   { title: 'Astra Event photo 2', type: 'photo', category: 'events', cover: './DSC00188.jpg', featured: true },
   { title: 'Astra Event photo 3', type: 'photo', category: 'events', cover: './DSC00179.jpg', featured: true },
@@ -71,6 +74,7 @@ const filters = {
 const filterBar = document.querySelector('#filters');
 const gallery = document.querySelector('#gallery');
 const featured = document.querySelector('#featured');
+const films = document.querySelector('#films');
 const empty = document.querySelector('#empty');
 const dialog = document.querySelector('dialog');
 const player = document.querySelector('#player');
@@ -83,6 +87,14 @@ function showMedia(item) {
   if (tag === 'video') { media.controls = true; media.playsInline = true; }
   if (tag === 'iframe') { media.title = item.title; media.allowFullscreen = true; }
   player.replaceChildren(media);
+  if (item.externalUrl) {
+    const link = document.createElement('a');
+    link.href = item.externalUrl;
+    link.textContent = 'Open video in Google Drive';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    player.append(link);
+  }
   dialog.showModal();
 }
 function render(filter) {
@@ -90,9 +102,31 @@ function render(filter) {
   const matches = items.filter(item => filter === 'all' || item.category === filter);
   gallery.replaceChildren();
   featured.replaceChildren();
+  films.replaceChildren();
   empty.hidden = matches.length > 0;
   empty.textContent = items.length ? 'No work in this category yet.' : 'Portfolio coming soon.';
   for (const item of matches) {
+    if (item.placement === 'between-photos') {
+      const card = document.createElement('button');
+      card.className = 'film-card';
+      card.type = 'button';
+      const icon = document.createElement('span');
+      icon.className = 'film-play';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '▶';
+      const copy = document.createElement('span');
+      const name = document.createElement('strong');
+      name.className = 'film-name';
+      name.textContent = item.title;
+      const action = document.createElement('span');
+      action.className = 'film-action';
+      action.textContent = 'Play event film';
+      copy.append(name, action);
+      card.append(icon, copy);
+      card.addEventListener('click', () => showMedia(item));
+      films.append(card);
+      continue;
+    }
     const tile = document.createElement('button');
     tile.className = 'tile';
     tile.setAttribute('aria-label', (item.type === 'photo' ? 'View ' : 'Play ') + item.title);
