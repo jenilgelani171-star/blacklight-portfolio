@@ -6,11 +6,13 @@
 <title>Portfolio | Black Light Production</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0f0e;color:#f2f0eb;font:16px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:32px 18px 44px}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}button{font:inherit;color:inherit;cursor:pointer}.filter{background:none;border:1px solid transparent;padding:8px 12px;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}.filter:hover,.filter[aria-pressed=true]{border-color:#a8aaa5}.gallery{columns:3;column-gap:10px}.tile{display:block;position:relative;width:100%;padding:0;margin:0 0 10px;border:0;background:#1b201e;break-inside:avoid;text-align:left}.tile img{display:block;width:100%;height:auto}.tile span{position:absolute;bottom:8px;left:8px;padding:4px 8px;background:#101211e8}.empty{text-align:center;color:#bfc3be;padding:72px 12px}dialog{width:min(94vw,960px);max-height:92vh;background:#141715;color:inherit;border:1px solid #454b46;padding:12px}dialog::backdrop{background:#000d}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}dialog button{background:none;border:1px solid #747b75;padding:6px 12px}dialog img,dialog video{display:block;max-width:100%;max-height:74dvh;margin:auto}dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}@media(max-width:720px){.gallery{columns:2}}@media(max-width:360px){.gallery{columns:1}}
+.featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.featured:empty{display:none}.featured .tile{margin:0}.featured img{aspect-ratio:3/2;object-fit:cover}@media(max-width:720px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:360px){.featured{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main aria-label="Black Light Production portfolio">
 <nav aria-label="Filter portfolio" id="filters"></nav>
+<div class="featured" id="featured"></div>
 <div class="gallery" id="gallery"></div>
 <p class="empty" id="empty" role="status"></p>
 </main>
@@ -21,6 +23,38 @@
 <script>
 // Upload media to the repository, then add entries here using relative paths.
 const items = [
+  { title: 'Astra Event photo 1', type: 'photo', category: 'events', cover: './DSC00185.jpg', featured: true },
+  { title: 'Astra Event photo 2', type: 'photo', category: 'events', cover: './DSC00188.jpg', featured: true },
+  { title: 'Astra Event photo 3', type: 'photo', category: 'events', cover: './DSC00179.jpg', featured: true },
+  { title: 'Astra Event photo 4', type: 'photo', category: 'events', cover: './DSC00197.jpg', featured: true },
+  { title: 'Astra Event photo 5', type: 'photo', category: 'events', cover: './DSC00206.jpg', featured: true },
+  { title: 'Astra Event photo 6', type: 'photo', category: 'events', cover: './DSC00220.jpg', featured: true },
+  { title: 'Astra Event photo 7', type: 'photo', category: 'events', cover: './DSC00158.jpg', featured: true },
+  { title: 'Astra Event photo 8', type: 'photo', category: 'events', cover: './DSC00190.jpg', featured: true },
+  { title: 'Astra Event photo 9', type: 'photo', category: 'events', cover: './DSC00198.jpg', featured: true },
+  { title: 'Astra Event photo 10', type: 'photo', category: 'events', cover: './DSC00150.jpg' },
+  { title: 'Astra Event photo 11', type: 'photo', category: 'events', cover: './DSC00156.jpg' },
+  { title: 'Astra Event photo 12', type: 'photo', category: 'events', cover: './DSC00162.jpg' },
+  { title: 'Astra Event photo 13', type: 'photo', category: 'events', cover: './DSC00165.jpg' },
+  { title: 'Astra Event photo 14', type: 'photo', category: 'events', cover: './DSC00168.jpg' },
+  { title: 'Astra Event photo 15', type: 'photo', category: 'events', cover: './DSC00172.jpg' },
+  { title: 'Astra Event photo 16', type: 'photo', category: 'events', cover: './DSC00175.jpg' },
+  { title: 'Astra Event photo 17', type: 'photo', category: 'events', cover: './DSC00178.jpg' },
+  { title: 'Astra Event photo 18', type: 'photo', category: 'events', cover: './DSC00180.jpg' },
+  { title: 'Astra Event photo 19', type: 'photo', category: 'events', cover: './DSC00182.jpg' },
+  { title: 'Astra Event photo 20', type: 'photo', category: 'events', cover: './DSC00187.jpg' },
+  { title: 'Astra Event photo 21', type: 'photo', category: 'events', cover: './DSC00189.jpg' },
+  { title: 'Astra Event photo 22', type: 'photo', category: 'events', cover: './DSC00191.jpg' },
+  { title: 'Astra Event photo 23', type: 'photo', category: 'events', cover: './DSC00194.jpg' },
+  { title: 'Astra Event photo 24', type: 'photo', category: 'events', cover: './DSC00195.jpg' },
+  { title: 'Astra Event photo 25', type: 'photo', category: 'events', cover: './DSC00196.jpg' },
+  { title: 'Astra Event photo 26', type: 'photo', category: 'events', cover: './DSC00199.jpg' },
+  { title: 'Astra Event photo 27', type: 'photo', category: 'events', cover: './DSC00201.jpg' },
+  { title: 'Astra Event photo 28', type: 'photo', category: 'events', cover: './DSC00203.jpg' },
+  { title: 'Astra Event photo 29', type: 'photo', category: 'events', cover: './DSC00208.jpg' },
+  { title: 'Astra Event photo 30', type: 'photo', category: 'events', cover: './DSC00209.jpg' },
+  { title: 'Astra Event photo 31', type: 'photo', category: 'events', cover: './DSC00210.jpg' },
+  { title: 'Astra Event photo 32', type: 'photo', category: 'events', cover: './DSC00215.jpg' },
   // { title: 'Event photography', type: 'photo', category: 'events', cover: './media/event.jpg' },
   // { title: 'Wedding highlights', type: 'video', category: 'weddings', cover: './media/wedding.jpg', src: './media/wedding.mp4' },
   // { title: 'Showreel', type: 'embed', category: 'commercial-branding', cover: './media/showreel.jpg', src: 'https://www.youtube-nocookie.com/embed/VIDEO_ID' },
@@ -36,6 +70,7 @@ const filters = {
 };
 const filterBar = document.querySelector('#filters');
 const gallery = document.querySelector('#gallery');
+const featured = document.querySelector('#featured');
 const empty = document.querySelector('#empty');
 const dialog = document.querySelector('dialog');
 const player = document.querySelector('#player');
@@ -54,6 +89,7 @@ function render(filter) {
   for (const button of filterBar.children) button.setAttribute('aria-pressed', button.dataset.filter === filter);
   const matches = items.filter(item => filter === 'all' || item.category === filter);
   gallery.replaceChildren();
+  featured.replaceChildren();
   empty.hidden = matches.length > 0;
   empty.textContent = items.length ? 'No work in this category yet.' : 'Portfolio coming soon.';
   for (const item of matches) {
@@ -66,9 +102,10 @@ function render(filter) {
     image.loading = 'lazy';
     const caption = document.createElement('span');
     caption.textContent = (item.type === 'photo' ? '' : '▶ ') + item.title;
-    tile.append(image, caption);
+    tile.append(image);
+    if (item.type !== 'photo') tile.append(caption);
     tile.addEventListener('click', () => showMedia(item));
-    gallery.append(tile);
+    (item.featured ? featured : gallery).append(tile);
   }
 }
 for (const [key, label] of Object.entries(filters)) {
